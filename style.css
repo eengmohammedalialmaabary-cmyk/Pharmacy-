@@ -1,0 +1,1059 @@
+/* ---------------------------------------------------- */
+/* -- ملف التنسيقات الرئيسي (style.css) لموقع صيدلية كنوز الصحة -- */
+/* ---------------------------------------------------- */
+
+/* --- 1. إعدادات عامة وخطوط --- */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap' );
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    background-attachment: fixed;
+    color: #333;
+    line-height: 1.8;
+    min-height: 100vh;
+}
+
+/* --- 2. الهيدر (الشريط العلوي) وقائمة التنقل --- */
+/* -- تعديل مهم جداً هنا -- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    
+    /* 
+      اللون الجديد: أزرق داكن متناسق وغير شفاف (Solid)
+      تم اختيار هذا اللون ليكون درجة أغمق من خلفية الصفحة.
+    */
+    background-color: #0077b6; 
+    
+    /* إزالة التأثير الزجاجي لأنه لم يعد مطلوباً مع الخلفية الصلبة */
+    /* backdrop-filter: blur(10px); */
+    
+    border-bottom: 2px solid #00b4d8; /* حد سفلي بلون أفتح قليلاً للتحديد */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* ظل ناعم لإعطاء عمق */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    color: #fff;
+    font-size: 1.8rem;
+    font-weight: 900;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.nav-list {
+    display: flex;
+    gap: 0.5rem;
+    list-style: none;
+}
+
+.nav-list a {
+    color: #caf0f8; /* لون أبيض سماوي فاتح */
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 10px 18px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+/* تأثير عند مرور الماوس أو عندما يكون الرابط نشطاً */
+.nav-list a:hover, .nav-list a.active {
+    background-color: rgba(0, 180, 216, 0.3); /* خلفية شفافة بلون أفتح */
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.menu-toggle .bar {
+    width: 28px;
+    height: 3px;
+    background-color: #fff;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* --- 3. المحتوى الرئيسي والأقسام --- */
+.main1 {
+    padding: 2.5rem 5%;
+    display: grid;
+    gap: 2.5rem;
+}
+
+.intro, .projects {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 2.5rem;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.intro.visible, .projects.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+h2, h3 {
+    margin-bottom: 1.5rem;
+    color: #005f73;
+    font-weight: 700;
+}
+
+h3 {
+    border-bottom: 3px solid #4facfe;
+    padding-bottom: 0.5rem;
+    display: inline-block;
+}
+
+.project {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border-right: 5px solid #00f2fe;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.6);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* --- 4. الفوتر (الشريط السفلي) --- */
+/* -- تعديل مهم هنا -- */
+.footer {
+    text-align: center;
+    padding: 1.5rem;
+    
+    /* تغيير الخلفية لتطابق الهيدر */
+    background-color: #0077b6;
+    
+    color: #caf0f8;
+    margin-top: 2rem;
+    border-top: 2px solid #00b4d8; /* إضافة خط علوي مطابق للحد السفلي للهيدر */
+}
+
+/* --- 5. التصميم المتجاوب --- */
+@media (max-width: 992px) {
+    .nav-list {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        /* جعل القائمة المنسدلة بنفس اللون الصلب */
+        background-color: #0077b6; 
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        padding: 1.5rem 0;
+        gap: 1.5rem;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s ease-in-out;
+        border-bottom: 2px solid #00b4d8;
+    }
+
+    .nav-list.active {
+        max-height: 500px;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+}
+
+@media (max-width: 600px) {
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .main1 {
+        padding: 1.5rem 3%;
+    }
+
+    .intro, .projects {
+        padding: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* --- 6. تنسيقات صفحة "تواصل معنا" --- */
+
+/* حاوية تجمع بين معلومات الاتصال والخريطة */
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* تقسيم الشاشة إلى عمودين متساويين */
+    gap: 2.5rem; /* مسافة بين العمودين */
+    align-items: start;
+}
+
+/* تنسيق قائمة معلومات الاتصال */
+.contact-info ul {
+    list-style: none; /* إزالة النقاط من القائمة */
+    padding: 0;
+}
+
+.contact-info li {
+    font-size: 1.1rem;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* تنسيق الأيقونات بجانب معلومات الاتصال */
+.contact-info li i {
+    font-size: 1.5rem;
+    color: #0077b6; /* لون أزرق متناسق مع الهيدر */
+    width: 30px; /* تحديد عرض ثابت للأيقونة */
+    text-align: center;
+}
+
+.contact-info a {
+    color: #005f73; /* لون الروابط */
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.contact-info a:hover {
+    color: #00b4d8; /* تغيير اللون عند مرور الماوس */
+}
+
+/* حاوية الخريطة */
+#map {
+    width: 100%;
+    height: 450px; /* ارتفاع الخريطة */
+    border-radius: 16px; /* حواف دائرية */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    border: 2px solid #fff;
+}
+
+/* تعديل التنسيق للشاشات الصغيرة */
+@media (max-width: 992px) {
+    .contact-container {
+        grid-template-columns: 1fr; /* تحويل التخطيط إلى عمود واحد */
+    }
+}
+/* --- 7. تنسيق زر الحصول على الاتجاهات (تصميم جديد ومحسّن) --- */
+.directions-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    
+    /* --- التعديلات الرئيسية هنا --- */
+    background-color: #ffffff; /* خلفية بيضاء نقية */
+    color: #005f73; /* لون نص أزرق داكن وواضح جداً */
+    border: 2px solid #0077b6; /* حد خارجي بلون أزرق متناسق */
+    
+    padding: 12px 24px;
+    margin-top: 1.5rem;
+    border-radius: 10px; /* تغيير الشكل إلى حواف أقل دائرية (أكثر رسمية) */
+    text-decoration: none;
+    font-weight: 900; /* خط عريض جداً لزيادة الوضوح */
+    font-size: 1.1rem;
+    transition: all 0.3s ease; /* تأثير انتقال شامل وناعم */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.directions-btn:hover {
+    /* --- تأثير جديد عند المرور --- */
+    background-color: #0077b6; /* تنقلب الألوان: الخلفية تصبح زرقاء */
+    color: #ffffff; /* والنص يصبح أبيض */
+    transform: translateY(-3px) scale(1.02); /* تأثير رفع وتكبير بسيط */
+    box-shadow: 0 6px 20px rgba(0, 119, 182, 0.4); /* ظل أكثر بروزاً */
+}
+
+/* تنسيق الأيقونة داخل الزر */
+.directions-btn i {
+    transition: transform 0.3s ease; /* إضافة تأثير حركة للأيقونة */
+}
+
+/* تحريك الأيقونة عند مرور الماوس على الزر */
+.directions-btn:hover i {
+    transform: rotate(15deg); /* تميل الأيقونة قليلاً */
+}
+
+
+/* --- 8. تنسيقات صفحة المنتجات (تصميم ضخم وأنيق) --- */
+
+/* حاوية الشبكة لبطاقات المنتجات */
+.products-grid {
+    display: grid;
+    /* أعمدة متجاوبة، كل عمود عرضه بين 340px و 1fr (يأخذ المساحة المتاحة) */
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2.5rem; /* زيادة المسافة بين البطاقات */
+}
+
+/* تصميم بطاقة المنتج الفاخرة */
+.product-card {
+    background: #ffffff;
+    border-radius: 18px;
+    /* ظل متعدد الطبقات لإعطاء عمق أكبر */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05), 0 10px 30px rgba(0, 119, 182, 0.08);
+    padding: 0; /* إزالة الحشوة لنضعها في الأجزاء الداخلية */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* لإخفاء أي زوائد من التأثيرات */
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* --- تفاعل بارز عند المرور --- */
+.product-card:hover {
+    transform: translateY(-12px); /* رفع البطاقة للأعلى بشكل ملحوظ */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08), 0 15px 45px rgba(0, 119, 182, 0.15);
+}
+
+/* رأس البطاقة (يحتوي على الأيقونة واسم المنتج) */
+.product-card-header {
+    background: #f8f9fa; /* خلفية رمادية فاتحة جداً للرأس */
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.product-card-header i {
+    font-size: 2.8rem; /* تكبير حجم الأيقونة */
+    color: #0077b6;
+    transition: transform 0.4s ease;
+}
+
+/* حركة الأيقونة عند مرور الماوس على البطاقة */
+.product-card:hover .product-card-header i {
+    transform: scale(1.2) rotate(-10deg);
+}
+
+.product-card-header h4 {
+    font-size: 1.5rem; /* تكبير حجم الخط */
+    color: #005f73;
+    margin: 0;
+    font-weight: 700;
+}
+
+/* جسم البطاقة (يحتوي على تفاصيل المنتج) */
+.product-card-body {
+    padding: 1.5rem;
+    flex-grow: 1; /* لجعل البطاقات بنفس الارتفاع */
+}
+
+.product-card-body p {
+    margin-bottom: 0.8rem;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.product-card-body strong {
+    color: #0077b6; /* تغيير لون النص السميك ليتناسق */
+    font-weight: 700;
+    margin-right: 5px;
+}
+
+/* شريط الزينة السفلي (بدلاً من العلوي) */
+.product-card-footer {
+    height: 8px;
+    background: linear-gradient(90deg, #00b4d8, #4facfe); /* تدرج لوني جميل */
+    transition: height 0.4s ease;
+}
+
+/* تكبير الشريط السفلي عند مرور الماوس */
+.product-card:hover .product-card-footer {
+    height: 12px;
+}
+
+/* تنسيق عنوان كل قسم من المنتجات */
+.projects h3 {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.8rem; /* تكبير حجم العنوان */
+}
+
+.projects h3 i {
+    font-size: 1.8rem;
+    color: #0077b6;
+}
+
+
+
+/* --- 9. تنسيقات صفحات النماذج (تسجيل الدخول وإنشاء حساب) --- */
+
+/* حاوية النموذج الرئيسية */
+.form-page-main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 5%;
+}
+
+/* بطاقة النموذج */
+.form-container {
+    width: 100%;
+    max-width: 480px; /* زيادة عرض النموذج قليلاً */
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 18px;
+    padding: 2.5rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    
+    /* تأثير الحركة عند التحميل */
+    opacity: 0;
+    transform: scale(0.95);
+    animation: fadeInScale 0.6s ease-out forwards;
+}
+
+/* حركة بسيطة للنموذج عند التحميل */
+@keyframes fadeInScale {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* تنسيق حقول الإدخال */
+.input-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #555;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #0077b6;
+    box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.2);
+}
+
+/* زر الإرسال */
+.submit-btn {
+    width: 100%;
+    background: #0077b6;
+    color: #fff;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+    box-shadow: 0 4px 15px rgba(0, 119, 182, 0.3);
+}
+
+.submit-btn:hover {
+    background: #005f73;
+    transform: translateY(-3px);
+}
+
+/* روابط إضافية في النموذج */
+.form-link {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+.form-link a {
+    color: #0077b6;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.form-link a:hover {
+    text-decoration: underline;
+}
+
+
+/* --- 10. تنسيقات الهيدر بعد تسجيل الدخول --- */
+.welcome-user {
+    padding: 10px 18px;
+    color: #fff;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+#logout-btn {
+    background-color: #e63946; /* لون أحمر مميز لتسجيل الخروج */
+    color: #fff !important;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+#logout-btn:hover {
+    background-color: #d62828; /* لون أغمق عند المرور */
+    transform: translateY(-2px);
+}
+
+
+
+
+/* --- 12. تنسيقات صفحة العروض (offers.html) --- */
+
+/* حاوية شبكة بطاقات العروض */
+.offers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+/* تصميم بطاقة العرض */
+.offer-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    padding: 2rem;
+    text-align: center;
+    border-top: 6px solid #ffb703; /* شريط علوي بلون ذهبي مميز للعروض */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.offer-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 32px rgba(255, 183, 3, 0.3); /* ظل بلون العرض عند المرور */
+}
+
+/* أيقونة العرض */
+.offer-card .offer-icon {
+    font-size: 4rem; /* أيقونة كبيرة وبارزة */
+    color: #ffb703;
+    margin-bottom: 1.5rem;
+    transition: transform 0.4s ease;
+}
+
+.offer-card:hover .offer-icon {
+    transform: scale(1.1) rotate(10deg); /* حركة للأيقونة عند المرور */
+}
+
+/* عنوان العرض */
+.offer-card h3 {
+    font-size: 1.6rem;
+    color: #005f73;
+    margin-bottom: 1.5rem;
+}
+
+/* قائمة تفاصيل العرض */
+.offer-card ul {
+    list-style: none;
+    padding: 0;
+    text-align: right; /* محاذاة النص لليمين */
+}
+
+.offer-card ul li {
+    font-size: 1rem;
+    line-height: 1.8;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f1f1f1;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* إزالة الخط السفلي لآخر عنصر في القائمة */
+.offer-card ul li:last-child {
+    border-bottom: none;
+}
+
+/* أيقونة الصح بجانب كل عرض */
+.offer-card ul li::before {
+    content: '✅'; /* استخدام رمز كعلامة */
+    font-family: "Font Awesome 6 Free";
+    content: "\f00c"; /* أيقونة الصح من FontAwesome */
+    font-weight: 900;
+    color: #2a9d8f;
+}
+
+
+
+/* --- 13. تنسيقات صفحة من نحن (about.html) --- */
+
+/* تصميم بطاقة المحتوى في صفحة "من نحن" */
+.about-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 2rem; /* مسافة بين البطاقات */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+    border-left: 6px solid #0077b6; /* شريط جانبي ملون */
+    
+    /* تأثير الحركة عند التحميل */
+    opacity: 0;
+    transform: translateX(20px);
+    animation: slideInFromRight 0.6s ease-out forwards;
+}
+
+/* حركة بسيطة للبطاقة عند التحميل */
+@keyframes slideInFromRight {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* تأخير الحركة للبطاقات المتتالية */
+.about-card:nth-child(2) { animation-delay: 0.1s; }
+.about-card:nth-child(3) { animation-delay: 0.2s; }
+.about-card:nth-child(4) { animation-delay: 0.3s; }
+/* يمكنك إضافة المزيد إذا كان هناك بطاقات أكثر */
+
+.about-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.8rem;
+    color: #005f73;
+    margin-bottom: 1.5rem;
+}
+
+.about-card h3 i {
+    color: #0077b6;
+}
+
+.about-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.about-card ul li {
+    font-size: 1.1rem;
+    line-height: 1.9;
+    padding: 0.5rem 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.about-card ul li::before {
+    font-family: "Font Awesome 6 Free";
+    content: "\f14a"; /* أيقونة دائرة بداخلها علامة صح */
+    font-weight: 900;
+    color: #2a9d8f;
+    margin-top: 5px; /* لضبط المحاذاة العمودية */
+}
+
+
+/* --- 14. تنسيقات صفحات المحتوى الصحي (المقالات) --- */
+
+/* حاوية شبكة بطاقات المقالات */
+.articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+/* تصميم بطاقة المقال */
+.article-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* لإخفاء أي زوائد */
+    border: 1px solid #f0f0f0;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.article-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* رأس بطاقة المقال */
+.article-card-header {
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.article-card-header i {
+    font-size: 2.5rem;
+    color: #0077b6;
+}
+
+.article-card-header h3 {
+    font-size: 1.5rem;
+    color: #005f73;
+    margin: 0;
+}
+
+/* جسم بطاقة المقال */
+.article-card-body {
+    padding: 1.5rem;
+}
+
+.article-card-body p {
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    color: #555;
+}
+
+.article-card-body ul {
+    list-style: none;
+    padding: 0;
+}
+
+.article-card-body ul li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* أيقونة النجمة بجانب كل نصيحة */
+.article-card-body ul li::before {
+    font-family: "Font Awesome 6 Free";
+    content: "\f005"; /* أيقونة النجمة */
+    font-weight: 900;
+    color: #ffb703;
+    margin-top: 4px;
+}
+
+
+
+/* --- 15. تنسيقات الخريطة في صفحة تواصل معنا --- */
+
+/* حاوية الخريطة لجعلها متجاوبة */
+.map-container {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    padding-top: 56.25%; /* نسبة العرض إلى الارتفاع 16:9 (9 / 16 * 100) */
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    margin-top: 2rem;
+}
+
+/* تنسيق الـ iframe الخاص بالخريطة */
+.map-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    border: 0; /* إزالة الحدود الافتراضية */
+}
+
+
+/* --- 16. تنسيقات اسم الدكتور المشرف --- */
+
+/* تنسيق قسم "تحت إشراف" في صفحة "من نحن" */
+.supervisor-card {
+    background: #eaf4f4; /* خلفية بلون مختلف ومميز */
+    border-radius: 16px;
+    padding: 2rem;
+    margin-top: 2rem;
+    text-align: center;
+    border: 2px solid #0077b6;
+    box-shadow: 0 8px 24px rgba(0, 119, 182, 0.1);
+}
+
+.supervisor-card h3 {
+    font-size: 1.8rem;
+    color: #005f73;
+    margin-bottom: 1rem;
+}
+
+.supervisor-card p {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+    margin: 0;
+}
+
+/* تنسيق اسم الدكتور في التذييل (Footer) */
+.footer-supervisor {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: #cceeff; /* لون سماوي فاتح */
+}
+
+.footer-supervisor a {
+    color: #fff; /* لون أبيض لاسم الدكتور لجعله بارزاً */
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.footer-supervisor a:hover {
+    text-decoration: underline;
+}
+
+
+/* --- 17. التنسيق الموحد للتفاعل مع البطاقات (Hover State) --- */
+
+/* 
+  هذا الكود يستهدف جميع أنواع البطاقات في الموقع:
+  - .product-card (بطاقات المنتجات)
+  - .offer-card (بطاقات العروض)
+  - .about-card (بطاقات من نحن)
+  - .article-card (بطاقات المقالات)
+*/
+
+.product-card:hover,
+.offer-card:hover,
+.about-card:hover,
+.article-card:hover {
+    /* 1. تغيير لون الخلفية إلى الأزرق الداكن */
+    background-color: #08f4e4;
+    
+    /* 2. تغيير لون الشريط العلوي أو الجانبي إلى الذهبي */
+    border-color: #ffb703;
+
+    /* 3. تغيير لون جميع النصوص داخل البطاقة إلى الأبيض لتكون واضحة */
+    color: rgb(252, 250, 250);
+}
+
+/* 
+   يجب أيضاً أن نتأكد من أن العناوين والأيقونات داخل البطاقة 
+   تتغير إلى اللون الأبيض عند التفاعل.
+*/
+
+.product-card:hover h4,
+.product-card:hover p,
+.product-card:hover i,
+.offer-card:hover h3,
+.offer-card:hover ul li,
+.offer-card:hover .offer-icon,
+.about-card:hover h3,
+.about-card:hover ul li,
+.about-card:hover i,
+.article-card:hover h3,
+.article-card:hover p,
+.article-card:hover i {
+    color: #121111; /* اجعل كل شيء أبيض */
+}
+
+/* 
+   تعديل خاص: لنتأكد من أن أيقونات الصح والنجمة 
+   تأخذ لوناً مميزاً أيضاً عند التفاعل.
+*/
+.about-card:hover ul li::before,
+.offer-card:hover ul li::before,
+.article-card:hover ul li::before {
+    color: #ffb703; /* اللون الذهبي */
+}
+
+
+/* ==================================================== */
+/* == إضافات جديدة لتنسيق الصفحات وتأثيرات التمرير   == */
+/* ==================================================== */
+
+/* --- 1. تنسيقات جديدة لصفحة "من نحن" و "تواصل معنا" (باستخدام بطاقات) --- */
+
+/* تنسيق بطاقة "من نحن" */
+.about-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    padding: 2rem;
+    margin-bottom: 1.5rem; /* مسافة بين البطاقات */
+    border-left: 6px solid #0077b6; /* شريط جانبي أزرق */
+}
+
+.about-card h3 {
+    font-size: 1.6rem;
+    color: #005f73;
+    margin-bottom: 1.5rem;
+}
+
+.about-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.about-card ul li {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    padding: 0.5rem 0;
+}
+
+/* تنسيق بطاقة "تواصل معنا" */
+.contact-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    padding: 2rem;
+    text-align: center;
+}
+
+.contact-card i {
+    font-size: 3rem;
+    color: #0077b6;
+    margin-bottom: 1rem;
+}
+
+.contact-card h4 {
+    font-size: 1.3rem;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.contact-card p, .contact-card a {
+    font-size: 1.1rem;
+    color: #555;
+    text-decoration: none;
+}
+
+/* --- 2. إضافة تأثير التمرير المتدرج (Transition) لجميع البطاقات --- */
+
+/* 
+  هذا الكود يضيف التأخير الزمني المطلوب.
+  سيجعل أي تغيير في الخلفية أو لون النص أو لون الشريط يستغرق 0.4 ثانية.
+*/
+.project, /* يستهدف البطاقات القديمة في صفحة المنتجات */
+.about-card,
+.contact-card {
+    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+}
+
+/* --- 3. تنسيق موحد عند مرور الماوس (Hover) لجميع البطاقات --- */
+
+/* 
+  هذا الكود يغير لون الخلفية والنصوص عند التمرير.
+  لقد تأكدت من أن كل النصوص ستتغير إلى اللون الأبيض لتكون واضحة.
+*/
+.project:hover,
+.about-card:hover,
+.contact-card:hover {
+    background-color: #005f73; /* تغيير الخلفية إلى الأزرق الداكن */
+    border-color: #ffb703;     /* تغيير لون الشريط إلى الذهبي */
+}
+
+/* 
+  هذا الجزء يضمن أن "كل شيء" داخل البطاقة يصبح أبيض اللون عند التمرير.
+  العلامة (*) تعني "كل العناصر الأبناء".
+*/
+.project:hover *,
+.about-card:hover *,
+.contact-card:hover * {
+    color: #fff !important; /* اجعل كل شيء أبيض (مع !important لضمان الأولوية) */
+}
+
+
+
+
+
+/* --- 14. إضافات لتنسيق بطاقات التواصل --- */
+
+/* 
+  هذا الكود يجعل بطاقات التواصل تتفاعل بنفس الطريقة المتدرجة
+  عند مرور الماوس، تماماً مثل بطاقات المنتجات.
+*/
+.contact-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem;
+    border-left: 5px solid #0077b6;
+    transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.contact-card i {
+    font-size: 2.5rem;
+    color: #0077b6;
+    margin-bottom: 1rem;
+}
+
+.contact-card h4 {
+    font-size: 1.3rem;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.contact-card p, .contact-card a {
+    font-size: 1rem;
+    color: #666;
+    text-decoration: none;
+    flex-grow: 1;
+}
+
+/* 
+  تطبيق نفس تأثير الـ Hover الخاص ببطاقات المنتجات
+  على بطاقات التواصل الجديدة.
+*/
+.contact-card:hover {
+    background-color: #005f73;
+    border-color: #ffb703;
+}
+
+.contact-card:hover * {
+    color: #fff !important;
+}
+
+/* --- 15. تأثير وميض للخريطة --- */
+
+/* هذا الكلاس يتم إضافته مؤقتاً عبر الجافاسكربت */
+.highlight-map {
+    animation: highlight-animation 1s ease-in-out 2; /* تشغيل الحركة مرتين */
+}
+
+/* تعريف حركة الوميض */
+@keyframes highlight-animation {
+    0% {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1); /* الظل العادي */
+    }
+    50% {
+        /* ظل بلون ذهبي مميز وبارز */
+        box-shadow: 0 0 0 10px rgba(255, 183, 3, 0.7), 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+    100% {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1); /* العودة للظل العادي */
+    }
+}
